@@ -6,7 +6,7 @@ import java.util.Map;
 import org.bukkit.inventory.ItemStack;
 
 import io.github.mooy1.infinitylib.common.StackUtils;
-import io.github.thebusybiscuit.slimefun5.libraries.dough.items.ItemUtils;
+import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 
 final class MachineBlockRecipe {
 
@@ -44,17 +44,18 @@ final class MachineBlockRecipe {
         return true;
     }
 
-    void consume() {
+    void consume(BlockMenu menu, int[] slots) {
         for (int i = 0; i < strings.length; i++) {
             int consume = amounts[i];
-            for (ItemStack item : lastMatch.get(strings[i]).items) {
-                int amt = item.getAmount();
+            for (int index : lastMatch.get(strings[i]).indices) {
+                int slot = slots[index];
+                int amt = menu.getItemInSlot(slot).getAmount();
                 if (amt >= consume) {
-                    ItemUtils.consumeItem(item, consume, true);
+                    menu.consumeItem(slot, consume, true);
                     break;
                 }
                 else {
-                    ItemUtils.consumeItem(item, amt, true);
+                    menu.consumeItem(slot, amt, true);
                     consume -= amt;
                 }
             }

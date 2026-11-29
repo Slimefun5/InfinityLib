@@ -6,7 +6,7 @@ import org.bukkit.inventory.ItemStack;
 import io.github.mooy1.infinitylib.common.StackUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun5.libraries.dough.items.ItemStackSnapshot;
-import io.github.thebusybiscuit.slimefun5.libraries.dough.items.ItemUtils;
+import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 
 public final class CraftingBlockRecipe {
 
@@ -38,10 +38,10 @@ public final class CraftingBlockRecipe {
         return item == null || item.canUse(p, true);
     }
 
-    void consume(ItemStack[] input) {
+    void consume(BlockMenu menu, int[] slots) {
         for (int i = 0; i < recipe.length; i++) {
             if (recipe[i] != null) {
-                ItemUtils.consumeItem(input[i], recipe[i].getAmount(), true);
+                menu.consumeItem(slots[i], recipe[i].getAmount(), true);
             }
         }
     }

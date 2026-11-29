@@ -54,7 +54,7 @@ public class CraftingBlock extends MenuBlock {
                     ItemStack output = recipe.output.clone();
                     onSuccessfulCraft(menu, output);
                     menu.pushItem(output, layout.outputSlots());
-                    recipe.consume(input);
+                    recipe.consume(menu, slots);
                     Slimefun.getAddonMessageService().sendMessage(p, getAddon().getJavaPlugin(), "crafting.success",
                             "&aSuccessfully Crafted: %item%", line -> line.replace("%item%", ItemUtils.getItemName(output)));
                 } else {

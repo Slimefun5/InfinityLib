@@ -7,15 +7,15 @@ import org.bukkit.inventory.ItemStack;
 
 final class MachineInput {
 
-    final List<ItemStack> items = new ArrayList<>(2);
+    final List<Integer> indices = new ArrayList<>(2);
     int amount;
 
-    MachineInput(ItemStack item) {
-        add(item);
+    MachineInput(ItemStack item, int index) {
+        add(item, index);
     }
 
-    MachineInput add(ItemStack item) {
-        items.add(item);
+    MachineInput add(ItemStack item, int index) {
+        indices.add(index);
         amount += item.getAmount();
         return this;
     }
