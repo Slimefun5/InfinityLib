@@ -101,7 +101,7 @@ public final class MachineBlock extends AbstractMachineBlock {
         if (recipe != null) {
             ItemStack rem = menu.pushItem(recipe.output.clone(), layout.outputSlots());
             if (rem == null || rem.getAmount() < recipe.output.getAmount()) {
-                recipe.consume();
+                recipe.consume(menu, slots);
                 if (menu.hasViewer()) {
                     menu.replaceExistingItem(getStatusSlot(), PROCESSING_ITEM);
                 }
@@ -124,13 +124,15 @@ public final class MachineBlock extends AbstractMachineBlock {
     @Nullable
     MachineBlockRecipe getOutput(ItemStack[] items) {
         Map<String, MachineInput> map = new HashMap<>(2, 1F);
-        for (ItemStack item : items) {
+        for (int index = 0; index < items.length; index++) {
+            ItemStack item = items[index];
             if (item != null) {
                 String string = StackUtils.getId(item);
                 if (string == null) {
                     string = item.getType().name();
                 }
-                map.compute(string, (str, input) -> input == null ? new MachineInput(item) : input.add(item));
+                int itemIndex = index;
+                map.compute(string, (str, input) -> input == null ? new MachineInput(item, itemIndex) : input.add(item, itemIndex));
             }
         }
 
